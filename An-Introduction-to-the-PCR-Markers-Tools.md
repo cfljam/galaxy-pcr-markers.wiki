@@ -19,7 +19,6 @@ The identifiers provided **must ** match those in the GFF3 file and a simple sin
 1. Cutting the identifier column from output of the CAPS tool using the Galaxy cut tool or unix cut (e.g. cut -f4 <output of the CAPS tool> > target_list)
 
 2. Filtering a GFF file and forming a unique identifier list using the Galaxy tool tool [GVF Feature ID Extracter](https://github.com/cfljam/galaxy-pcr-markers/blob/master/GVF_Features_Extracter.xml) or the awk  command-line this uses.
-i.e.  awk '!/^#/ {print $1":"$2":"$3":"$4}'   some_input_GFF3_file.gff
-
+i.e.  awk '!/^#/ {print $1":"$2":"$3":"$4}'     some_input_GFF3_file.gff
 
 
