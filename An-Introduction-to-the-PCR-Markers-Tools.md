@@ -4,7 +4,7 @@ This is a howto for use of the repository tools in the  [Galaxy](http://galaxy.p
 
 The tools aid in the development of PCR primer pairs flanking sequence features of interest. These will most commonly be SNP or indel polymorphisms identified by sequencing but any defined feature may be targetted. 
 
-The scripts use variant information in the GFF3 format. It is worth reading the format description at [http://www.sequenceontology.org/gff3.shtml](http://www.sequenceontology.org/gff3.shtml). Two scripts are provided to convert read mapper output into GFF3:
+The scripts use variant information in the GFF3 format. It is worth reading the GFF3 format description at [http://www.sequenceontology.org/gff3.shtml](http://www.sequenceontology.org/gff3.shtml). GFF# handling in BioPython is via [Brad Chapmans BCBio GFF3](https://github.com/chapmanb/bcbb/tree/master/gff) package. Two scripts are provided to convert read mapper output into GFF3:
 
 1. [gsmapper2gff.sh](https://github.com/cfljam/galaxy-pcr-markers/blob/master/gsmapper2gff.sh) converts Roche 454 read mapper output (454HCDiffs.txt or 454AllDiffs.txt files) into GFF3 
 
@@ -18,4 +18,8 @@ The identifiers provided **must ** match those in the GFF3 file and a simple sin
 
 1. Cutting the identifier column from output of the CAPS tool using the Galaxy cut tool or unix cut (e.g. cut -f4 <output of the CAPS tool> > target_list)
 
-2. Filtering a GFF file and forming a unique identifier list using the tool [GVF Feature ID Extracter](https://github.com/cfljam/galaxy-pcr-markers/blob/master/GVF_Features_Extracter.xml) or the awk command-line in this tool. 
+2. Filtering a GFF file and forming a unique identifier list using the Galaxy tool tool [GVF Feature ID Extracter](https://github.com/cfljam/galaxy-pcr-markers/blob/master/GVF_Features_Extracter.xml) or the awk  command-line this uses.
+i.e.  awk '!/^#/ {print $1":"$2":"$3":"$4}'   some_input_GFF3_file.gff
+
+
+
