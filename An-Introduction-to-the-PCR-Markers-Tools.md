@@ -27,12 +27,15 @@ The identifiers provided **must ** match those in the GFF3 file and a simple sin
 
 2. Filtering a GFF file and forming a unique identifier list using the Galaxy tool tool [GVF Feature ID Extracter](https://github.com/cfljam/galaxy-pcr-markers/blob/master/GVF_Features_Extracter.xml) or the awk  command-line this uses.
 
+
     awk '!/^#/ {print $1":"$2":"$3":"$4}'     some_input_GFF3_file.gff
 
 
 Primer design is performed using the script [design_primers.py](https://github.com/cfljam/galaxy-pcr-markers/blob/master/design_primers.py) by providing a multifasta file of reference sequences, a GFF3 annotation file, a list file of targets and product minimum and maximum sizes. 
 
     python  design_primers.py <fasta-file> <gff file> <file of target IDs> <prod_min_size> <prod_max_size>
+
+
 
 
 
