@@ -4,7 +4,7 @@ This is a howto for use of the repository tools in the  [Galaxy](http://galaxy.p
 
 The tools aid in the development of PCR primer pairs flanking sequence features of interest. These will most commonly be SNP or indel polymorphisms identified by sequencing but any defined feature may be targetted. 
 
-The scripts use variant information in the GFF3 format. It is worth reading the GFF3 format description at [http://www.sequenceontology.org/gff3.shtml](http://www.sequenceontology.org/gff3.shtml). GFF# handling in BioPython is via [Brad Chapmans BCBio GFF3](https://github.com/chapmanb/bcbb/tree/master/gff) package. Two scripts are provided to convert read mapper output into GFF3:
+The scripts use variant information in the GFF3 format. It is worth reading the GFF3 format description at [http://www.sequenceontology.org/gff3.shtml](http://www.sequenceontology.org/gff3.shtml). GFF3 handling in BioPython is via [Brad Chapmans BCBio GFF3](https://github.com/chapmanb/bcbb/tree/master/gff) package. Two scripts are provided to convert read mapper output into GFF3:
 
 1. [gsmapper2gff.sh](https://github.com/cfljam/galaxy-pcr-markers/blob/master/gsmapper2gff.sh) converts Roche 454 read mapper output (454HCDiffs.txt or 454AllDiffs.txt files) into GFF3 
 
