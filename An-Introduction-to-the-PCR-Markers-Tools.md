@@ -31,12 +31,13 @@ The identifiers provided **must ** match those in the GFF3 file and a simple sin
     awk '!/^#/ {print $1":"$2":"$3":"$4}'     some_input_GFF3_file.gff
 
 
-Primer design is performed using the script [design_primers.py](https://github.com/cfljam/galaxy-pcr-markers/blob/master/design_primers.py) by providing a multifasta file of reference sequences, a GFF3 annotation file, a list file of targets and product minimum and maximum sizes. 
+Primer design is performed using the Python script [design_primers.py](https://github.com/cfljam/galaxy-pcr-markers/blob/master/design_primers.py) or its Galaxy version by providing a multifasta file of reference sequences, a GFF3 annotation file, a list file of targets and product minimum and maximum sizes. 
     
     python  design_primers.py <fasta-file> <gff file> <file of target IDs> <prod_min_size> <prod_max_size>
 
 
+At present the script only excludes non-target SNP and indel features in the GFF3 file when designing primers. The only additional design parameters supported are product size, but additional parameters could be specified by editing the script. Note that the BioPython interface is to EMBOSS [eprimer3](http://emboss.bioinformatics.nl/cgi-bin/emboss/help/eprimer3) and that parameter names may differ subtly from those in Primer3. 
 
-
-
-
+## Primer Annotation
+Following design of primers it may be useful to conduct further analyses to check for redundancy or to annotate reference sequences. EMBOSS [primersearch ](http://embossgui.sourceforge.net/demo/manual/primersearch.html) provides a simple means to perform electronic PCR through the Galaxy interface (if enabled) or other websites. We provide the tool [parse_primersearch.pl](https://github.com/cfljam/galaxy-pcr-markers/blob/master/parse_primersearch.pl) to convert the output into a tabular interval format suitable for Galaxy or Excel. 
+Mapping of primers for annotation or redundancy checking can be performed using the [PATMAN](https://bioinf.eva.mpg.de/patman/)mapper, for which we provide a [Galaxy wrapper](https://github.com/cfljam/galaxy-pcr-markers/blob/master/patman.xml). Primer query sequences must be formatted as fasta format for this tool, which may be readily achieved using the 'fasat-to-tabular' tool in Galaxy. Tabular PATMAN output may be formatted to GFF3 format for importation to visualization programs such as Geneious or IGV using the Galaxy tool [patman2gff](https://github.com/cfljam/galaxy-pcr-markers/blob/master/patman2gff.xml).
