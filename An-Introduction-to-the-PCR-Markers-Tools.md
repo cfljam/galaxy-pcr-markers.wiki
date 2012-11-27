@@ -40,7 +40,8 @@ Primer design is performed using the Python script [design_primers.py](https://g
 
 
 At present the script only masks non-target SNP and indel features in the GFF3 file when designing primers. The only additional design parameters supported are product size, but additional parameters could be specified by editing the script. 
-Note that primer design is performed via the BioPython interface to EMBOSS [eprimer3](http://emboss.bioinformatics.nl/cgi-bin/emboss/help/eprimer3) and that parameter names differ from those used in Primer3. At present eprimer3 is incompatible with Primer3 V2.0 due to [major changes in BoulderIO tags introduced from Version 2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3424584/). This script currently relies on [Primer3 V 1.1.4](http://sourceforge.net/projects/primer3/files/primer3/1.1.4/). 
+
+**Note **that primer design is performed via the BioPython interface to EMBOSS [eprimer3](http://emboss.bioinformatics.nl/cgi-bin/emboss/help/eprimer3) and that parameter names differ from those used in Primer3. At present eprimer3 is incompatible with Primer3 V2.0 due to [major changes in BoulderIO tags introduced from Version 2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3424584/). This script currently relies on [Primer3 V 1.1.4](http://sourceforge.net/projects/primer3/files/primer3/1.1.4/). 
 
 ## Primer Annotation
 Following design of primers it may be useful to conduct further analyses to check for redundancy or to annotate reference sequences. EMBOSS [primersearch ](http://embossgui.sourceforge.net/demo/manual/primersearch.html) provides a simple means to perform electronic PCR through the Galaxy interface (if enabled) or other websites. We provide the tool [parse_primersearch.pl](https://github.com/cfljam/galaxy-pcr-markers/blob/master/parse_primersearch.pl) to convert the output into a tabular interval format suitable for Galaxy or Excel. 
