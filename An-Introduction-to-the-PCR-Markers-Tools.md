@@ -1,8 +1,13 @@
-# # Welcome to the galaxy-pcr-markers wiki
+#Welcome to the galaxy-pcr-markers wiki
 
 ## Introduction
 This is a howto for use of the repository tools in the [Galaxy](http://galaxy.psu.edu/) workflow environment and from the Unix command-line. The tools aid in the development of PCR primer pairs flanking sequence features of interest. These will most commonly be SNP or indel polymorphisms identified by sequencing but any defined feature may be targetted. 
 
+The tools can be used form the Unix command line. See my [iPython Notebooks](http://ipython.org/notebook.html) which saved as github gists
+
++ basic usage notebook  http://nbviewer.ipython.org/5892919
+
+----
 ## Preparing Variant Data
 The scripts use variant information in the GFF3 format. It is worth reading the GFF3 format description at [http://www.sequenceontology.org/gff3.shtml](http://www.sequenceontology.org/gff3.shtml). GFF3 handling in BioPython is via [Brad Chapmans BCBio GFF3](https://github.com/chapmanb/bcbb/tree/master/gff) package. 
 The scripts rely on variant information being formatted in Column 9 according to  the stricter GVF definitions described at http://www.sequenceontology.org/resources/gvf.html. Reference sequence and variant sequence bases must be  coded as **Variant_seq** and **Reference_seq** attributes
