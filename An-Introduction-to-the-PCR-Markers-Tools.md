@@ -5,7 +5,8 @@ This is a howto for use of the repository tools in the [Galaxy](http://galaxy.ps
 
 The tools can be used form the Unix command line. See my [iPython Notebooks](http://ipython.org/notebook.html) which saved as github gists
 
-+ basic usage notebook  http://nbviewer.ipython.org/5892919
++ basic usage notebook  http://nbviewer.ipython.org/5892919/using_PCR_design_python_tools_1.ipynb
++ CAPS design notebook http://nbviewer.ipython.org/5892919/Designing%20CAPS%20Markers.ipynb
 
 ----
 ## Preparing Variant Data
