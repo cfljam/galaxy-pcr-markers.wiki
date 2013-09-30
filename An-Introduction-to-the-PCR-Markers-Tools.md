@@ -7,6 +7,7 @@ The tools can be used form the Unix command line. See my [iPython Notebooks](htt
 
 + basic usage notebook  http://nbviewer.ipython.org/5892919/using_PCR_design_python_tools_1.ipynb
 + CAPS design notebook http://nbviewer.ipython.org/5892919/Designing%20CAPS%20Markers.ipynb
++ HRM design http://nbviewer.ipython.org/6758758
 
 ----
 ## Preparing Variant Data
