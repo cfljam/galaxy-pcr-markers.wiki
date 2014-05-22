@@ -3,11 +3,12 @@
 ## Introduction
 This is a howto for use of the repository tools in the [Galaxy](http://galaxy.psu.edu/) workflow environment and from the Unix command-line. The tools aid in the development of PCR primer pairs flanking sequence features of interest. These will most commonly be SNP or indel polymorphisms identified by sequencing but any defined feature may be targetted. 
 
-The tools can be used form the Unix command line. See my [iPython Notebooks](http://ipython.org/notebook.html) which saved as github gists
+The tools can be used from the Unix command line. See my [iPython Notebooks](http://ipython.org/notebook.html) which are saved as github gists
 
 + basic usage notebook  http://nbviewer.ipython.org/5892919/using_PCR_design_python_tools_1.ipynb
 + CAPS design notebook http://nbviewer.ipython.org/5892919/Designing%20CAPS%20Markers.ipynb
 + HRM design http://nbviewer.ipython.org/6758758
+
 
 ----
 ## Preparing Variant Data
@@ -42,17 +43,19 @@ The identifiers provided **must ** match those in the GFF3 file and a simple sin
     
 2) Filtering a GFF file and forming a unique identifier list using the Galaxy tool tool [GVF Feature ID Extracter](https://github.com/cfljam/galaxy-pcr-markers/blob/master/GVF_Features_Extracter.xml) or the awk  command-line this uses.
     
-    awk '!/^#/ {print $1":"$2":"$3":"$4}'     some_input_GFF3_file.gff
+    awk '!/^#/ {print $1":"$2":"$3":"$4}'     _some_input_GFF3_file.gff_
 
 
 Primer design is performed using the Python script [design_primers.py](https://github.com/cfljam/galaxy-pcr-markers/blob/master/design_primers.py) or its Galaxy version by providing a multifasta file of reference sequences, a GFF3 annotation file, a list file of targets and product minimum and maximum sizes. 
     
-    python  design_primers.py <fasta-file> <gff file> <file of target IDs> <prod_min_size> <prod_max_size>
+    `python  design_primers.py -i <fasta-file> -g <gff file> -T  <file of target IDs>` 
+
+To specify melt prediction via the [Umelt](https://www.dna.utah.edu/umelt/umelt.html) webservice provided by the Wittwer Lab at Univ. of Utah and specify amplicon size limits:
+
+    `python  design_primers.py -i <fasta-file> -g <gff file> -T  <file of target IDs> -u -p <min bp> -P <max bp>` 
 
 
-At present the script only masks non-target SNP and indel features in the GFF3 file when designing primers. The only additional design parameters supported are product size, but additional parameters could be specified by editing the script. 
-
-**Note **that primer design is performed via the BioPython interface to EMBOSS [eprimer3](http://emboss.bioinformatics.nl/cgi-bin/emboss/help/eprimer3) and that parameter names differ from those used in Primer3. At present eprimer3 is incompatible with Primer3 V2.0 due to [major changes in BoulderIO tags introduced from Version 2](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3424584/). This script currently relies on [Primer3 V 1.1.4](http://sourceforge.net/projects/primer3/files/primer3/1.1.4/) but will shortly be updated to directly access Primer3 version2. In the development branch **HRM** [design_primers.py](https://github.com/cfljam/galaxy-pcr-markers/blob/master/design_HRM_primers.py) passes arguments direct to Primer3 and works with Primer3 version 2.
+At present the script only masks non-target SNP and indel features in the GFF3 file when designing primers. Additional design parameters are supported (type python  `design_primers.py -h`) , but additional parameters could be specified by editing the script. 
 
 
 ## Primer Annotation
