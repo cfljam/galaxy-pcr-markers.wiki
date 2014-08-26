@@ -9,7 +9,7 @@ The tools can be used from the Unix command line. See my [iPython Notebooks](htt
 + CAPS design notebook http://nbviewer.ipython.org/5892919/Designing%20CAPS%20Markers.ipynb
 + HRM design http://nbviewer.ipython.org/6758758
 
-
+A basic Vagrant VM definition is provided at https://github.com/cfljam/GFBToolbox which can be used to create a local iPython server in VirtualBox configured to run these examples
 ----
 ## Preparing Variant Data
 The scripts use variant information in the GFF3 format. It is worth reading the GFF3 format description at [http://www.sequenceontology.org/gff3.shtml](http://www.sequenceontology.org/gff3.shtml). GFF3 handling in BioPython is via [Brad Chapmans BCBio GFF3](https://github.com/chapmanb/bcbb/tree/master/gff) package. 
