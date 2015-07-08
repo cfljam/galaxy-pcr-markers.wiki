@@ -9,7 +9,12 @@ The tools can be used from the Unix command line. See my [iPython Notebooks](htt
 + CAPS design notebook http://nbviewer.ipython.org/5892919/Designing%20CAPS%20Markers.ipynb
 + HRM design http://nbviewer.ipython.org/6758758
 
-A basic Vagrant VM definition is provided at https://github.com/cfljam/GFBToolbox which can be used to create a local iPython server in VirtualBox configured to run these examples
+Virtual Options
+---------------
+
+I recommend running these in Jupyter Notebooks on Docker see https://github.com/cfljam/socker.
+
+A basic Vagrant VM definition is also provided at https://github.com/cfljam/GFBToolbox which can be used to create a local iPython server in VirtualBox configured to run these examples
 
 ----
 ## Preparing Variant Data
